@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cẩm Nang Hội Chứng Xuất Huyết ở Trẻ Em</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* Light blue-gray background */
+        }
+
+        .table-container {
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            opacity: 0;
+            transform: translateY(30px);
+            position: relative; /* Needed for watermark z-index */
+            z-index: 1;
+        }
+
+        .table-container.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card-header-icon {
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .card.expanded .card-header-icon {
+            transform: rotate(180deg);
+        }
+
+        .card-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.7s ease-in-out, padding 0.7s ease-in-out;
+            padding: 0 1.5rem;
+        }
+        
+        .card.expanded .card-content {
+            max-height: 1000px; /* Adjust as needed */
+            padding: 1.5rem 1.5rem;
+        }
+
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .scroll-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
+            transform: translateY(20px);
+            z-index: 100;
+        }
+
+        .scroll-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e0e7ff;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: #4f46e5;
+            border-radius: 10px;
+            border: 2px solid #e0e7ff;
+        }
+
+        /* Watermark style */
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            font-size: 8rem; /* Large font size */
+            color: rgba(129, 140, 163, 0.1); /* Very light gray, semi-transparent */
+            font-weight: 700;
+            pointer-events: none; /* Allows clicking through the watermark */
+            z-index: 20; /* In front of content tables, behind nav/buttons */
+            user-select: none; /* Prevents text selection */
+            white-space: nowrap;
+        }
+    </style>
+</head>
+
+<body class="text-gray-800">
+    
+    <!-- Watermark -->
+    <div class="watermark">TEAMDRCAT</div>
+
+    <!-- Header Section -->
+    <header class="bg-gradient-to-br from-indigo-700 to-purple-800 text-white p-8 text-center shadow-lg">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-5xl font-bold mb-2">Cẩm Nang Hội Chứng Xuất Huyết ở Trẻ Em</h1>
+        </div>
+    </header>
+
+    <!-- Sticky Navigation -->
+    <nav class="sticky-nav">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-center space-x-4 md:space-x-8 py-3 overflow-x-auto">
+                <a href="#giai-doan" class="text-sm md:text-base font-semibold text-gray-600 hover:text-indigo-600 transition duration-300 whitespace-nowrap">Tổng quan Đông máu</a>
+                <a href="#phan-loai" class="text-sm md:text-base font-semibold text-gray-600 hover:text-indigo-600 transition duration-300 whitespace-nowrap">Phân loại & Chẩn đoán</a>
+                <a href="#benh-ly" class="text-sm md:text-base font-semibold text-gray-600 hover:text-indigo-600 transition duration-300 whitespace-nowrap">Các Bệnh lý Thường gặp</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto p-4 md:p-8">
+
+        <!-- Section 1: Hemostasis Overview -->
+        <section id="giai-doan" class="mb-12 table-container">
+            <h2 class="text-3xl font-bold text-indigo-800 mb-6 flex items-center">
+                <span class="text-4xl mr-3">🩸</span> Bảng 1: Tổng quan các Giai đoạn của Quá trình Đông Cầm máu
+            </h2>
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead class="bg-indigo-600 text-white">
+                            <tr>
+                                <th class="p-4 font-semibold">Giai đoạn</th>
+                                <th class="p-4 font-semibold">Cơ chế chính</th>
+                                <th class="p-4 font-semibold">Yếu tố tham gia</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr class="hover:bg-indigo-50 transition">
+                                <td class="p-4 font-semibold text-indigo-700">1. Giai đoạn thành mạch</td>
+                                <td class="p-4">Co mạch tức thì tại vị trí tổn thương để hạn chế lượng máu mất.</td>
+                                <td class="p-4">
+                                    <ul class="list-disc list-inside space-y-1">
+                                        <li>Cấu trúc thành mạch nguyên vẹn.</li>
+                                        <li>Thần kinh vận mạch.</li>
+                                        <li><b>Tiểu cầu:</b> Giải phóng Serotonin, Catecholamine gây co mạch.</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr class="bg-gray-50 hover:bg-indigo-50 transition">
+                                <td class="p-4 font-semibold text-indigo-700">2. Giai đoạn tiểu cầu</td>
+                                <td class="p-4">Tiểu cầu <b>kết dính</b>, được <b>hoạt hóa</b> và <b>ngưng tập</b> để tạo thành <b>nút chặn tiểu cầu</b> ban đầu.</td>
+                                <td class="p-4">
+                                    <ul class="list-disc list-inside space-y-1">
+                                        <li>Tiểu cầu đủ về số lượng và chất lượng.</li>
+                                        <li><b>Yếu tố Von Willebrand (vWF):</b> "Cầu nối" giúp tiểu cầu kết dính.</li>
+                                        <li>Collagen, Thrombin, ADP.</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-indigo-50 transition">
+                                <td class="p-4 font-semibold text-indigo-700">3. Giai đoạn đông máu huyết tương</td>
+                                <td class="p-4">Hoạt hóa dòng thác đông máu để tạo ra <b>lưới Fibrin</b> bền vững, củng cố nút chặn tiểu cầu.</td>
+                                <td class="p-4">
+                                    <ul class="list-disc list-inside space-y-1">
+                                        <li><b>Con đường nội sinh:</b> Yếu tố XII, XI, IX, VIII.</li>
+                                        <li><b>Con đường ngoại sinh:</b> Yếu tố III, VII.</li>
+                                        <li><b>Con đường chung:</b> Yếu tố X, V, II (Prothrombin), I (Fibrinogen).</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                             <tr class="bg-gray-50 hover:bg-indigo-50 transition">
+                                <td class="p-4 font-semibold text-indigo-700">4. Giai đoạn sau đông máu</td>
+                                <td class="p-4"><b>Co cục máu</b> để làm vết thương co nhỏ và <b>tiêu sợi huyết</b> để tái thông lòng mạch.</td>
+                                <td class="p-4">
+                                    <ul class="list-disc list-inside space-y-1">
+                                        <li><b>Co cục máu:</b> Cần tiểu cầu (Thrombostenin) và Fibrinogen.</li>
+                                        <li><b>Tiêu sợi huyết:</b> Plasminogen → Plasmin, phân hủy Fibrin.</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Classification and Diagnosis -->
+        <section id="phan-loai" class="mb-12 table-container">
+            <h2 class="text-3xl font-bold text-indigo-800 mb-6 flex items-center">
+                <span class="text-4xl mr-3">🔍</span> Bảng 2: Phân loại Nguyên nhân và Đặc điểm Lâm sàng Gợi ý
+            </h2>
+             <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead class="bg-purple-600 text-white">
+                            <tr>
+                                <th class="p-4 font-semibold">Đặc điểm</th>
+                                <th class="p-4 font-semibold">Do Thành mạch</th>
+                                <th class="p-4 font-semibold">Do Tiểu cầu (SL/CL)</th>
+                                <th class="p-4 font-semibold">Do Rối loạn Đông máu (Huyết tương)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr class="hover:bg-purple-50 transition">
+                                <td class="p-4 font-semibold text-purple-700">Khởi phát</td>
+                                <td class="p-4">Tự nhiên</td>
+                                <td class="p-4">Tự nhiên</td>
+                                <td class="p-4">Thường sau va chạm, chấn thương</td>
+                            </tr>
+                            <tr class="bg-gray-50 hover:bg-purple-50 transition">
+                                <td class="p-4 font-semibold text-purple-700">Hình thái</td>
+                                <td class="p-4"><b>Chấm</b> (petechiae), <b>nốt</b> (purpura). Ban sờ được nếu do viêm mạch (HSP).</td>
+                                <td class="p-4"><b>Đa hình thái:</b> Chấm, nốt, mảng bầm máu nông.</td>
+                                <td class="p-4"><b>Mảng bầm máu lớn</b>, <b>tụ máu sâu</b> trong cơ, khớp (hemarthrosis).</td>
+                            </tr>
+                             <tr class="hover:bg-purple-50 transition">
+                                <td class="p-4 font-semibold text-purple-700">Vị trí</td>
+                                <td class="p-4">Chủ yếu ở da</td>
+                                <td class="p-4">Da, <b>niêm mạc</b> (mũi, lợi, tiêu hóa...)</td>
+                                <td class="p-4">Da, <b>cơ sâu</b>, <b>khớp</b></td>
+                            </tr>
+                            <tr class="bg-gray-50 hover:bg-purple-50 transition">
+                                <td class="p-4 font-semibold text-purple-700">Nghiệm pháp dây thắt</td>
+                                <td class="p-4"><span class="font-bold text-green-600">Dương tính (+)</span></td>
+                                <td class="p-4"><span class="font-bold text-green-600">Dương tính (+)</span></td>
+                                <td class="p-4"><span class="font-bold text-red-600">Âm tính (-)</span></td>
+                            </tr>
+                            <tr class="hover:bg-purple-50 transition">
+                                <td class="p-4 font-semibold text-purple-700">Số lượng tiểu cầu</td>
+                                <td class="p-4">Bình thường</td>
+                                <td class="p-4"><span class="font-bold text-red-600">Giảm</span> hoặc Bình thường (rối loạn chức năng)</td>
+                                <td class="p-4">Bình thường</td>
+                            </tr>
+                            <tr class="bg-gray-50 hover:bg-purple-50 transition">
+                                <td class="p-4 font-semibold text-purple-700">PT / INR</td>
+                                <td class="p-4">Bình thường</td>
+                                <td class="p-4">Bình thường</td>
+                                <td class="p-4"><span class="font-bold text-red-600">Có thể kéo dài</span></td>
+                            </tr>
+                            <tr class="hover:bg-purple-50 transition">
+                                <td class="p-4 font-semibold text-purple-700">aPTT</td>
+                                <td class="p-4">Bình thường</td>
+                                <td class="p-4">Bình thường</td>
+                                <td class="p-4"><span class="font-bold text-red-600">Có thể kéo dài</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Common Diseases -->
+        <section id="benh-ly" class="table-container">
+             <h2 class="text-3xl font-bold text-indigo-800 mb-6 flex items-center">
+                <span class="text-4xl mr-3">🩺</span> Bảng 3: Các Bệnh lý Xuất huyết Thường gặp
+            </h2>
+            <div class="space-y-6">
+                <!-- ITP Card -->
+                <div class="card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="card-header bg-gradient-to-r from-blue-500 to-cyan-500 text-white p-4 flex justify-between items-center cursor-pointer">
+                        <h3 class="text-xl font-bold">Xuất huyết giảm tiểu cầu miễn dịch (ITP)</h3>
+                        <svg class="card-header-icon w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </div>
+                    <div class="card-content">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left">
+                                <tbody class="divide-y divide-gray-200">
+                                    <tr><td class="p-3 font-semibold bg-blue-50 w-1/3">Bản chất</td><td class="p-3">Rối loạn tự miễn, phá hủy tiểu cầu ở lách, thường sau nhiễm siêu vi.</td></tr>
+                                    <tr><td class="p-3 font-semibold bg-blue-50">Lâm sàng</td><td class="p-3">Trẻ khỏe mạnh đột ngột xuất huyết da niêm mạc. <b>Gan, lách, hạch không to</b>.</td></tr>
+                                    <tr><td class="p-3 font-semibold bg-blue-50">Xét nghiệm</td><td class="p-3"><b>Giảm tiểu cầu đơn độc</b>. Các dòng tế bào khác và đông máu bình thường.</td></tr>
+                                    <tr><td class="p-3 font-semibold bg-blue-50">Chẩn đoán</td><td class="p-3">Chẩn đoán <b>loại trừ</b>. Tủy đồ không bắt buộc nếu điển hình.</td></tr>
+                                    <tr><td class="p-3 font-semibold bg-blue-50">Điều trị (ASH Guideline)</td>
+                                        <td class="p-3">
+                                            <ul class="list-disc list-inside space-y-2">
+                                                <li><b>Xuất huyết nhẹ (chỉ ở da):</b> Theo dõi và chờ đợi (Watchful waiting).</li>
+                                                <li><b>Xuất huyết niêm mạc/nặng:</b> Corticosteroid hoặc IVIG.</li>
+                                                <li><b>Đe dọa tính mạng:</b> Truyền tiểu cầu + IVIG + Corticosteroid.</li>
+                                                <li><b>Mạn tính/kháng trị:</b> Cắt lách, Rituximab, TPO-RAs.</li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <!-- HSP Card -->
+                 <div class="card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="card-header bg-gradient-to-r from-green-500 to-teal-500 text-white p-4 flex justify-between items-center cursor-pointer">
+                        <h3 class="text-xl font-bold">Ban xuất huyết Henoch-Schönlein (HSP) / IgA Vasculitis</h3>
+                         <svg class="card-header-icon w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </div>
+                    <div class="card-content">
+                         <div class="overflow-x-auto">
+                            <table class="w-full text-left">
+                                <tbody class="divide-y divide-gray-200">
+                                    <tr><td class="p-3 font-semibold bg-green-50 w-1/3">Bản chất</td><td class="p-3">Viêm mạch máu nhỏ toàn thân do lắng đọng phức hợp miễn dịch chứa <b>IgA</b>.</td></tr>
+                                    <tr><td class="p-3 font-semibold bg-green-50">Lâm sàng</td><td class="p-3">Tứ chứng: <b>Ban xuất huyết sờ được</b> (chi dưới/mông), Đau khớp, Đau bụng, Tổn thương thận.</td></tr>
+                                    <tr><td class="p-3 font-semibold bg-green-50">Xét nghiệm</td><td class="p-3"><b>Số lượng tiểu cầu và đông máu bình thường</b>. Theo dõi nước tiểu là quan trọng nhất.</td></tr>
+                                    <tr><td class="p-3 font-semibold bg-green-50">Chẩn đoán</td><td class="p-3">Dựa trên tiêu chuẩn lâm sàng.</td></tr>
+                                    <tr><td class="p-3 font-semibold bg-green-50">Điều trị</td>
+                                        <td class="p-3">
+                                            <ul class="list-disc list-inside space-y-2">
+                                                <li><b>Hỗ trợ là chính:</b> Nghỉ ngơi, bù dịch, giảm đau.</li>
+                                                <li><b>Corticosteroid:</b> Chỉ định cho đau bụng/viêm khớp nặng.</li>
+                                                <li>Theo dõi sát biến chứng thận trong ít nhất 6 tháng.</li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <!-- Hemophilia Card -->
+                <div class="card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="card-header bg-gradient-to-r from-red-500 to-orange-500 text-white p-4 flex justify-between items-center cursor-pointer">
+                        <h3 class="text-xl font-bold">Hemophilia A & B</h3>
+                        <svg class="card-header-icon w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </div>
+                    <div class="card-content">
+                         <div class="overflow-x-auto">
+                            <table class="w-full text-left">
+                                <tbody class="divide-y divide-gray-200">
+                                    <tr><td class="p-3 font-semibold bg-red-50 w-1/3">Bản chất</td><td class="p-3">Rối loạn di truyền lặn, liên kết NST X. Thiếu yếu tố VIII (A) hoặc IX (B).</td></tr>
+                                    <tr><td class="p-3 font-semibold bg-red-50">Lâm sàng</td><td class="p-3">Chủ yếu ở bé trai. <b>Chảy máu sâu trong cơ và khớp</b> (hemarthrosis) gây tàn tật.</td></tr>
+                                    <tr><td class="p-3 font-semibold bg-red-50">Xét nghiệm</td><td class="p-3"><b>aPTT kéo dài đơn độc</b>. PT và tiểu cầu bình thường. Chẩn đoán bằng định lượng yếu tố VIII/IX.</td></tr>
+                                    <tr><td class="p-3 font-semibold bg-red-50">Phân độ nặng</td><td class="p-3">Nặng (&lt;1%), Vừa (1-5%), Nhẹ (&gt;5-40%) dựa trên hoạt độ yếu tố.</td></tr>
+                                    <tr><td class="p-3 font-semibold bg-red-50">Điều trị (WFH Guideline)</td>
+                                        <td class="p-3">
+                                            <ul class="list-disc list-inside space-y-2">
+                                                <li><b>Chảy máu cấp:</b> Truyền yếu tố đông máu cô đặc thay thế ngay lập tức.</li>
+                                                <li><b>Dự phòng (Prophylaxis):</b> Tiêu chuẩn vàng cho thể nặng, truyền yếu tố định kỳ để bảo vệ khớp.</li>
+                                                <li><b>Liệu pháp mới:</b> Emicizumab, liệu pháp gen.</li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Other Diseases Card -->
+                 <div class="card bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="card-header bg-gradient-to-r from-gray-600 to-slate-700 text-white p-4 flex justify-between items-center cursor-pointer">
+                        <h3 class="text-xl font-bold">Các nguyên nhân quan trọng khác</h3>
+                         <svg class="card-header-icon w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </div>
+                    <div class="card-content">
+                         <div class="overflow-x-auto">
+                            <table class="w-full text-left">
+                                <thead class="bg-slate-100">
+                                    <tr>
+                                        <th class="p-3 font-semibold text-slate-700">Bệnh lý</th>
+                                        <th class="p-3 font-semibold text-slate-700">Đặc điểm chính & Cập nhật</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-200">
+                                    <tr class="hover:bg-gray-50 transition"><td class="p-3 font-semibold">Bệnh Von Willebrand (vWD)</td><td class="p-3">Rối loạn chảy máu di truyền <b>phổ biến nhất</b>, ảnh hưởng cả nam và nữ. Chảy máu da niêm mạc. Chẩn đoán cần xét nghiệm chuyên biệt (vWF panel).</td></tr>
+                                    <tr class="hover:bg-gray-50 transition"><td class="p-3 font-semibold">Đông máu nội mạch lan tỏa (DIC)</td><td class="p-3">Luôn là <b>thứ phát</b> sau bệnh nặng (sốc nhiễm khuẩn...). Giảm tiểu cầu, PT/aPTT kéo dài, Fibrinogen giảm, <b>D-dimer tăng cao</b>. Điều trị bệnh nền là quan trọng nhất.</td></tr>
+                                    <tr class="hover:bg-gray-50 transition"><td class="p-3 font-semibold">Xuất huyết do thiếu Vitamin K (VKDB)</td><td class="p-3">Thể muộn (2-12 tuần) nguy hiểm nhất gây <b>xuất huyết nội sọ</b> ở trẻ bú mẹ. PT/INR kéo dài rõ rệt. Dự phòng bằng <b>tiêm bắp 1mg Vitamin K sau sinh</b>.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <!-- Footer -->
+    <footer class="text-center p-6 bg-gray-800 text-gray-400 mt-12">
+        <strong> Dữ liệu được biên soạn và tổng hợp bởi TEAMDRCAT dựa trên kiến thức chuẩn Y Hà Nội và các hướng dẫn Y Khoa cập nhật </strong>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollToTopBtn" class="scroll-to-top bg-indigo-600 hover:bg-indigo-700 text-white rounded-full p-3 shadow-lg transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+        </svg>
+    </button>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- On-scroll reveal animation ---
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            document.querySelectorAll('.table-container').forEach(section => {
+                observer.observe(section);
+            });
+
+            // --- Collapsible Cards ---
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                const header = card.querySelector('.card-header');
+                header.addEventListener('click', () => {
+                    card.classList.toggle('expanded');
+                });
+            });
+
+            // --- Scroll to Top Button ---
+            const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    scrollToTopBtn.classList.add('visible');
+                } else {
+                    scrollToTopBtn.classList.remove('visible');
+                }
+            });
+
+            scrollToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+        });
+    </script>
+
+</body>
+</html>
+
